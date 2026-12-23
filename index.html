@@ -18,7 +18,7 @@
     <meta property="og:title" content="Aldrich Magpali — Personal Statement Editing" />
     <meta
       property="og:description"
-      content="Personal statement feedback from someone who just did it — without the $10,000 price tag. Basic, Revision, and Complete tiers focused strictly on voice-first essay editing."
+      content="The personal statement is the one part of the application you truly control. Basic, Revision, and Complete tiers focused strictly on voice-first essay editing."
     />
     <meta property="og:site_name" content="Aldrich Magpali Editing" />
     <meta property="og:locale" content="en_US" />
@@ -1046,7 +1046,6 @@
         border-top: 1px solid var(--rule-dark);
         font-family: var(--serif);
         font-size: clamp(1.15rem, 1.7vw, 1.35rem);
-        font-style: italic;
         line-height: 1.48;
         color: var(--ink-on-dark);
       }
@@ -1336,8 +1335,48 @@
       }
 
       .testimonials-grid--single {
-        max-width: 640px;
-        margin-inline: auto;
+        max-width: none;
+        margin-inline: 0;
+      }
+
+      #results {
+        padding-block: clamp(48px, 5.5vw, 72px);
+      }
+
+      .testimonials-section--single {
+        padding-block: clamp(48px, 5.5vw, 72px);
+      }
+
+      .testimonials-section--single .testimonial-card {
+        padding: clamp(24px, 3vw, 34px) clamp(26px, 3.2vw, 38px);
+        gap: 20px;
+      }
+
+      .testimonials-section--single .quote-mark {
+        font-size: 2.4rem;
+        margin-bottom: 12px;
+      }
+
+      .testimonials-section--single .testimonial-quote {
+        font-size: clamp(1.08rem, 1.45vw, 1.22rem);
+        line-height: 1.56;
+        max-width: 62ch;
+      }
+
+      .testimonials-section--single .testimonial-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 18px;
+        padding-top: 14px;
+      }
+
+      .testimonials-section--single .testimonial-byline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
       }
 
       .testimonial-card {
@@ -1372,6 +1411,10 @@
         font-size: 0.875rem;
         line-height: 1.58;
         color: var(--ink-muted);
+      }
+
+      .testimonial-hint:empty {
+        display: none;
       }
 
       .testimonial-meta {
@@ -2881,7 +2924,7 @@
             <li><a href="#process">Process</a></li>
             <li><a href="#results">Results</a></li>
             <li><a href="#testimonials">Testimonials</a></li>
-            <li><a href="#writing">Blog</a></li>
+            <!-- Temporarily hidden until blog is re-enabled: <li><a href="#writing">Blog</a></li> -->
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </nav>
@@ -2915,7 +2958,7 @@
           <li><a href="#process">Process</a></li>
           <li><a href="#results">Results</a></li>
           <li><a href="#testimonials">Testimonials</a></li>
-          <li><a href="#writing">Blog</a></li>
+          <!-- Temporarily hidden until blog is re-enabled: <li><a href="#writing">Blog</a></li> -->
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <a href="#contact" class="btn btn--solid">Get in touch</a>
@@ -2930,10 +2973,10 @@
             <div>
               <p class="hero-context">Personal statement editing · First-generation &amp; low-income students</p>
               <h1 class="hero-headline" id="hero-heading">
-                Personal statement feedback from someone who just did it — without the $10,000 price tag.
+                The personal statement is the one part of the application <em>you</em> truly control.
               </h1>
               <p class="hero-lead">
-                Honest, structured editing for Common App and QuestBridge personal statements. Never ghostwritten, never scripted — I help you present your story in your own voice.
+                Take control of your own narrative, with feedback from someone who's been in your shoes — now attending Williams College, the #1 liberal arts college in the country, as a QuestBridge National College Match Scholar.
               </p>
               <div class="hero-actions">
                 <a href="#contact" class="btn btn--solid">Get in touch</a>
@@ -3065,12 +3108,12 @@
               </div>
               <div>
                 <dt>Scholarship</dt>
-                <dd>QuestBridge National College Match Scholar</dd>
+                <dd>QuestBridge National College Match</dd>
               </div>
-              <div>
+              <!-- <div>
                 <dt>Educational work</dt>
                 <dd>Founder of Tutorly</dd>
-              </div>
+              </div> -->
             </dl>
           </div>
 
@@ -3081,13 +3124,10 @@
                 I’m Aldrich Magpali, a first-year student at Williams College and a QuestBridge National College Match Scholar.
               </p>
               <p>
-                I applied to college from a low-income, first-generation background without a private counselor or anyone at home who had written a college personal statement before. I learned what actually makes an essay stick: clarity, honesty, specific detail, and a real student voice on the page.
+                Two days before my QuestBridge deadline, my English teacher read my personal statement and told me honestly that it wasn't working. I rewrote the entire essay. When I brought the new draft back, my teachers cried reading it — and told me this was the one.
               </p>
               <p>
-                Along the way, I founded <strong>Tutorly</strong>, an educational resource platform with <strong>3,200+ active users</strong>, <strong>80+ resource pages</strong>, and <strong>100+ tutor-training lessons</strong>. I have also personally advised <strong>40+ students</strong> on college applications, including QuestBridge, Common App, and financial aid.
-              </p>
-              <p>
-                Today I keep my work intentionally narrow: <strong>personal statement editing only</strong>. Doing one thing thoughtfully lets me read every draft closely and give honest, specific feedback — never rewriting your essay for you.
+                That experience taught me what I now bring to every student I work with: the first draft is rarely the real story, and honest feedback, even when it's hard to hear, can change everything.
               </p>
             </div>
           </div>
@@ -3132,10 +3172,13 @@
               Opening the portal with my parents on Match Day.
             </h2>
             <p class="reaction-text">
-              I know how heavy this process can feel when you’re the first in your family doing it — late nights second-guessing drafts and wondering if your story is enough. This is the real moment my parents and I found out I matched to Williams College.
+              I vividly remember Match Day. The decision came out early in the morning, unlike previous years, and I was shaking nervously throughout the whole day. I was so confident I wouldn't match that I made tons of bets with my friends. In the end, my hard work paid off — and I also paid my friends.
+            </p>
+            <p class="reaction-text">
+              I know how heavy and difficult the college application process can feel. That's why I'm here to help — to help you build the confidence I didn't have myself.
             </p>
             <p class="reaction-quote">
-              “You don’t need a $10,000 consultant or someone else’s voice. You just need honest feedback from someone who remembers how it feels.”
+              <em>“Give this kid a chance. He's going to make a difference in the world.”</em> - My high school English teacher
             </p>
             <div class="reaction-actions">
               <a href="#tiers" class="btn btn--on-dark">Compare editing tiers</a>
@@ -3152,7 +3195,7 @@
             <p class="section-kicker">Personal statement editing</p>
             <h2 class="section-title" id="tiers-heading">Three straightforward tiers.</h2>
             <p class="section-lead">
-              Every tier focuses strictly on Common App or QuestBridge personal statements. I give structured feedback to help you revise in your own voice — I never ghostwrite or rewrite sentences for you.
+              Every tier focuses strictly on Common App or QuestBridge personal statements. I give structured feedback to help you revise in your own voice. Additional add-on services can be discussed after contacting me.
             </p>
           </div>
 
@@ -3232,10 +3275,10 @@
             <div>
               <p class="sliding-statement">“Cost should never be the reason a student doesn’t get help.”</p>
               <p class="sliding-followup">
-                I hold sliding-scale and reduced-rate spots each cycle for first-generation and low-income families. If the rates above are out of reach, mention it when you write — no pressure and no judgment.
+                I hold reduced-rate spots each cycle for first-generation and low-income families. If the rates above are out of reach, mention it when you contact me.
               </p>
             </div>
-            <button type="button" class="btn btn--charcoal" data-select-tier="Sliding Scale / Not sure yet">Ask about sliding scale</button>
+            <button type="button" class="btn btn--charcoal" data-select-tier="Sliding Scale / Not sure yet">Ask about reduced-rates</button>
           </div>
         </div>
       </section>
@@ -3263,7 +3306,7 @@
               <p class="process-num tabular">Step 02</p>
               <h3>Confirm fit &amp; tier</h3>
               <p>
-                I reply by email to confirm your deadline, recommend the right tier, and share next steps — including sliding-scale options if needed.
+                I reply by email to confirm your deadline, recommend the right tier, and share next steps — including reduced-rate options if needed.
               </p>
             </div>
 
@@ -3303,12 +3346,11 @@
       </section>
 
       <!-- 7. Testimonials -->
-      <section class="section section--stone" id="testimonials" aria-labelledby="testimonials-heading">
-        <div class="wrap">
-          <div class="section-top">
-            <p class="section-kicker">Testimonials</p>
-            <h2 class="section-title" id="testimonials-heading">From students I’ve worked with.</h2>
-            <p class="section-lead">
+      <section class="section section--stone testimonials-section--single" id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="wrap rail-layout">
+          <div class="rail-head">
+            <h2 class="rail-title" id="testimonials-heading">Testimonials</h2>
+            <p class="rail-note">
               Honest feedback from students on revising their personal statements without losing their own voice.
             </p>
           </div>
@@ -3320,12 +3362,13 @@
                 <blockquote class="testimonial-quote">
                   <span class="editable">When I didn't become a QuestBridge finalist, I thought my college journey was over. However, Aldrich saw my potential and continued to motivate me. I was eventually accepted to my dream school two months later.</span>
                 </blockquote>
-                <p class="testimonial-hint">
-                </p>
+                <p class="testimonial-hint"></p>
               </div>
               <figcaption class="testimonial-meta">
-                <span class="testimonial-author"><span class="editable">Sandy Y.</span></span>
-                <span class="testimonial-detail"><span class="editable">2031</span> · <span class="editable">Summer Advisee</span></span>
+                <div class="testimonial-byline">
+                  <span class="testimonial-author"><span class="editable">Sandy Y.</span></span>
+                  <span class="testimonial-detail"><span class="editable">2031</span> · <span class="editable">Summer Advisee</span></span>
+                </div>
                 <!-- Optional: add a school inside the tag (no extra spaces when blank), e.g., <span class="testimonial-school">Brown University</span> -->
                 <span class="testimonial-school">Columbia University</span>
               </figcaption>
@@ -3334,7 +3377,8 @@
         </div>
       </section>
 
-      <!-- 8. Writing / SEO Blog -->
+      <!-- 8. Writing / SEO Blog (temporarily commented out) -->
+      <!--
       <section class="section" id="writing" aria-labelledby="writing-heading">
         <div class="wrap">
           <div class="blog-head-row">
@@ -3356,9 +3400,10 @@
           </div>
         </div>
       </section>
+      -->
 
       <!-- 9. FAQ -->
-      <section class="section section--stone" id="faq" aria-labelledby="faq-heading">
+      <section class="section" id="faq" aria-labelledby="faq-heading">
         <div class="wrap rail-layout">
           <div class="rail-head">
             <h2 class="rail-title" id="faq-heading">FAQ</h2>
@@ -3370,51 +3415,71 @@
           <div class="faq-list">
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">
-                <span>Do you write essays for students?</span>
+                <span>What if I can’t afford it?</span>
                 <span class="faq-sign" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-btn-1">
-                No. I never write, ghostwrite, or rewrite essays for students. Aside from being dishonest, admissions officers read thousands of files and recognize adult writing immediately. My role is to point out what is working, flag what is unclear, and help you strengthen your essay in your own voice.
+                Please reach out anyway. Cost should never be the reason a student doesn’t get help. I keep reduced-rate spots open each cycle for low-income families, and I am always glad to share free resources regardless of whether you book a paid tier.
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">
-                <span>How do the Basic, Revision, and Complete tiers differ?</span>
+                <span>How and when do I pay?</span>
                 <span class="faq-sign" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-btn-2">
-                <strong>Basic</strong> covers a single round of written feedback on an existing draft. <strong>Revision</strong> gives you two rounds plus email follow-up so you can revise and get feedback a second time. <strong>Complete</strong> supports you from early brainstorming or outlining through your final draft, with an optional check-in call.
+                Nothing is due when you first reach out. Once we confirm your tier, timeline, and fit by email, I’ll share simple payment details before we get started — and you’ll always know the exact cost upfront with no contracts or hidden fees.
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">
-                <span>How fast is turnaround?</span>
+                <span>What should I send you?</span>
                 <span class="faq-sign" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-btn-3">
-                Standard written feedback is returned within <span class="editable">2-3</span> days of receiving your draft. If you are approaching a close QuestBridge, Early Action, or Regular Decision deadline, mention the date when you reach out and I will tell you honestly whether I have capacity.
+                Start with a short note in the contact form below sharing your grade level, preferred tier, and deadline. Once we confirm fit, share your draft as a Google Doc with editing access — or rough notes and bullet points if you’re starting from a blank page on the Complete tier.
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-4" id="faq-btn-4">
-                <span>Who is this for?</span>
+                <span>My deadline is in a few days — can you still help?</span>
                 <span class="faq-sign" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-btn-4">
-                Primarily first-generation and low-income high school students — especially juniors and seniors — working on their Common App or QuestBridge personal statement without access to private college counselors. Parents and guardians are always welcome to reach out or join the email thread.
+                Standard turnaround is <span class="editable">3</span> days for Basic and Revision and <span class="editable">2</span> days for Complete. If you have a tight QuestBridge, Early Action, or Regular Decision deadline coming up, include the exact date when you reach out and I will tell you honestly whether I have capacity.
               </div>
             </div>
 
             <div class="faq-item">
               <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-5" id="faq-btn-5">
-                <span>What if I can’t afford it?</span>
+                <span>Do you review supplements and activities lists too?</span>
                 <span class="faq-sign" aria-hidden="true">+</span>
               </button>
               <div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-btn-5">
-                Please reach out anyway. Cost should never be the reason a student doesn’t get help. I keep sliding-scale spots open each cycle for low-income families, and I am always glad to share free resources on Tutorly regardless of whether you book a paid tier.
+                My listed tiers focus strictly on the main Common App or QuestBridge personal statement so you get thorough, voice-first feedback on your core essay. If you’re hoping for help with supplements or an activities list, feel free to ask when you reach out and I’ll be upfront about whether I have availability.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-6" id="faq-btn-6">
+                <span>I’m a parent — can I reach out for my student?</span>
+                <span class="faq-sign" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+                Yes. Parents and guardians are always welcome to reach out, ask questions about the tiers or timeline, or stay copied on the email thread alongside their student.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-7" id="faq-btn-7">
+                <span>Is my essay kept private?</span>
+                <span class="faq-sign" aria-hidden="true">+</span>
+              </button>
+              <div class="faq-panel" id="faq-7" role="region" aria-labelledby="faq-btn-7">
+                Yes. Your draft and personal details stay strictly between us — I never share, publish, or reuse student essays or excerpts anywhere without your explicit permission.
               </div>
             </div>
           </div>
@@ -3422,7 +3487,7 @@
       </section>
 
       <!-- 10. Contact -->
-      <section class="section" id="contact" aria-labelledby="contact-heading">
+      <section class="section section--stone" id="contact" aria-labelledby="contact-heading">
         <div class="wrap rail-layout">
           <div class="rail-head">
             <h2 class="rail-title" id="contact-heading">Contact</h2>
@@ -3473,7 +3538,7 @@
                 <div class="field" id="f-tier">
                   <label for="in-tier">Preferred tier</label>
                   <select id="in-tier" name="tier">
-                    <option value="Sliding Scale / Not sure yet">Not sure yet / Sliding scale</option>
+                    <option value="Sliding Scale / Not sure yet">Not sure yet / Reduced-ate</option>
                     <option value="Basic">Basic (1 round)</option>
                     <option value="Revision">Revision (2 rounds)</option>
                     <option value="Complete">Complete (outline to final)</option>
@@ -3528,7 +3593,7 @@
               <a href="#process">Process</a>
               <a href="#results">Results</a>
               <a href="#testimonials">Testimonials</a>
-              <a href="#writing">Blog</a>
+              <!-- Temporarily hidden until blog is re-enabled: <a href="#writing">Blog</a> -->
               <a href="#faq">FAQ</a>
               <a href="#contact">Contact</a>
             </div>

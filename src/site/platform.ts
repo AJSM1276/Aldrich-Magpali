@@ -1244,7 +1244,9 @@ function renderVisitorMessagesHtml(msgs: ChatMessageDoc[], closed: boolean): str
   return `
     <div class="chat-bubble chat-bubble--admin">
       <div class="chat-bubble-meta">Aldrich · Welcome</div>
-      <p>Ask me anything about Common App or QuestBridge personal statement editing, tiers, deadlines, or sliding-scale spots. Please confirm the best email or phone number below before sending your first message so I can reach you if you close this tab.</p>
+      <p>Hi! Ask me anything about Common App or QuestBridge personal statement editing, tiers, deadlines, or reduced-rate spots.
+
+I'm a full-time student, so I might not see your message right away — please leave your best email (and phone number if you prefer) so I can reach you if you close this tab. I usually reply within a day.</p>
     </div>
     ${msgs
       .map(
