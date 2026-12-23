@@ -1325,58 +1325,14 @@
 
       @media (min-width: 860px) {
         .testimonials-grid {
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
           gap: 24px;
           align-items: stretch;
         }
-        .testimonials-grid--single {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .testimonials-grid--single {
-        max-width: none;
-        margin-inline: 0;
       }
 
       #results {
         padding-block: clamp(48px, 5.5vw, 72px);
-      }
-
-      .testimonials-section--single {
-        padding-block: clamp(48px, 5.5vw, 72px);
-      }
-
-      .testimonials-section--single .testimonial-card {
-        padding: clamp(24px, 3vw, 34px) clamp(26px, 3.2vw, 38px);
-        gap: 20px;
-      }
-
-      .testimonials-section--single .quote-mark {
-        font-size: 2.4rem;
-        margin-bottom: 12px;
-      }
-
-      .testimonials-section--single .testimonial-quote {
-        font-size: clamp(1.08rem, 1.45vw, 1.22rem);
-        line-height: 1.56;
-        max-width: 62ch;
-      }
-
-      .testimonials-section--single .testimonial-meta {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 6px 18px;
-        padding-top: 14px;
-      }
-
-      .testimonials-section--single .testimonial-byline {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        gap: 4px 10px;
       }
 
       .testimonial-card {
@@ -3172,7 +3128,7 @@
           <div class="reaction-copy">
             <p class="reaction-kicker">The moment behind this work</p>
             <h2 class="reaction-title" id="reaction-heading">
-              Opening the portal with my parents on Match Day.
+              Opening the portal with my family on Match Day.
             </h2>
             <p class="reaction-text">
               I vividly remember Match Day. The decision came out early in the morning, unlike previous years, and I was shaking nervously throughout the whole day. I was so confident I wouldn't match that I made tons of bets with my friends. In the end, my hard work paid off—and I also paid my friends.
@@ -3349,29 +3305,44 @@
       </section>
 
       <!-- 7. Testimonials -->
-      <section class="section section--stone testimonials-section--single" id="testimonials" aria-labelledby="testimonials-heading">
-        <div class="wrap rail-layout">
-          <div class="rail-head">
-            <h2 class="rail-title" id="testimonials-heading">Testimonials</h2>
-            <p class="rail-note">
+      <section class="section section--stone" id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="wrap">
+          <div class="section-top">
+            <p class="section-kicker">Testimonials</p>
+            <h2 class="section-title" id="testimonials-heading">From students I’ve worked with.</h2>
+            <p class="section-lead">
               Honest feedback from students on revising their personal statements without losing their own voice.
             </p>
           </div>
 
-          <div class="testimonials-grid testimonials-grid--single">
+          <div class="testimonials-grid">
             <figure class="testimonial-card">
               <div>
                 <span class="quote-mark" aria-hidden="true">&ldquo;</span>
                 <blockquote class="testimonial-quote">
-                  <span class="editable">When I didn't become a QuestBridge finalist, I thought my college journey was over. However, Aldrich saw my potential and continued to motivate me. I was eventually accepted to my dream school two months later.</span>
+                  <span class="editable">Your essay feedback for my first draft STILL blows me away. I’d never before received writing feedback with such depth and attention to detail... Your feedback gave me a clear sense of direction and brought out specific areas I had to do the most work on, without being ‘prescriptive’... and limiting my ability to express who I was and what mattered to me authentically.</span>
                 </blockquote>
                 <p class="testimonial-hint"></p>
               </div>
               <figcaption class="testimonial-meta">
-                <div class="testimonial-byline">
-                  <span class="testimonial-author"><span class="editable">Sandy Y.</span></span>
-                  <span class="testimonial-detail"><span class="editable">2031</span> · <span class="editable">Summer Advisee</span></span>
-                </div>
+                <span class="testimonial-author"><span class="editable">Kasiye W.</span></span>
+                <span class="testimonial-detail"><span class="editable">Class of 2031</span> · <span class="editable">Summer Advisee</span></span>
+                <!-- Optional: add a school inside the tag (no extra spaces when blank), e.g., <span class="testimonial-school">Brown University</span> -->
+                <span class="testimonial-school">Brown University</span>
+              </figcaption>
+            </figure>
+
+            <figure class="testimonial-card">
+              <div>
+                <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                <blockquote class="testimonial-quote">
+                  <span class="editable">It felt almost impossible to apply to a single college... Aldrich was able to break down the entire process... allowing me to successfully apply to over 15 institutions... When I didn't become a QuestBridge finalist, I thought my college journey was over. However, Aldrich saw my potential and continued to motivate me. I was eventually accepted to my dream school two months later.</span>
+                </blockquote>
+                <p class="testimonial-hint"></p>
+              </div>
+              <figcaption class="testimonial-meta">
+                <span class="testimonial-author"><span class="editable">Sandy Y.</span></span>
+                <span class="testimonial-detail"><span class="editable">Class of 2031</span> · <span class="editable">Summer Advisee</span></span>
                 <!-- Optional: add a school inside the tag (no extra spaces when blank), e.g., <span class="testimonial-school">Brown University</span> -->
                 <span class="testimonial-school">Columbia University</span>
               </figcaption>
