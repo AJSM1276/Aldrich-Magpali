@@ -50,25 +50,25 @@ export const StoryAndImpactSection: React.FC<StoryAndImpactSectionProps> = ({
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={staggerContainer(0.12, 0.05)}
-      className="py-20 bg-white dark:bg-[#120B1C] border-y border-stone-200/70 dark:border-stone-800/80 relative transition-colors duration-300"
+      className="py-20 sm:py-28 bg-white dark:bg-[#120B1C] border-y border-stone-200/70 dark:border-stone-800/80 relative transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header with Staggered Entrance */}
-        <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div className="space-y-2">
+        <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#3E2B4E] dark:bg-[#E2C799]"></span>
               <span className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
                 Mission, Journey & Social Proof
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-white font-normal tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] text-stone-900 dark:text-white font-normal tracking-tight leading-tight">
               From personal adversity to <span className="italic text-[#3E2B4E] dark:text-[#E2C799] font-normal">student mentorship & success</span>.
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 max-w-md leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 max-w-md leading-relaxed">
             Explore my journey to Williams College and verified testimonials from students guided through QuestBridge, essay line audits, and selective college admissions.
           </p>
         </motion.div>

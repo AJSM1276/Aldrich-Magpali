@@ -63,30 +63,30 @@ export const ShopSection: React.FC = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={staggerContainer(0.12, 0.05)}
-      className="py-20 bg-[#FAF8F5] dark:bg-[#0E0817] relative transition-colors duration-300"
+      className="py-20 sm:py-28 bg-[#FAF8F5] dark:bg-[#0E0817] relative transition-colors duration-300"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div className="space-y-2">
+        <motion.div variants={fadeInUp} className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#3E2B4E] dark:bg-[#E2C799]"></span>
               <span className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
                 College Prep, Common App & QuestBridge Services
               </span>
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-white font-normal tracking-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] text-stone-900 dark:text-white font-normal tracking-tight leading-tight">
               College Application & <span className="italic text-[#3E2B4E] dark:text-[#E2C799] font-normal">Essay Mentorship</span>
             </h2>
           </div>
 
           {/* Need-Based Financial Aid Callout */}
-          <div className="flex items-center gap-3 p-3.5 bg-white dark:bg-[#1A1224] border border-stone-200/90 dark:border-stone-800 rounded-xl shadow-2xs max-w-md transition-colors">
+          <div className="flex items-center gap-3.5 p-4 bg-white dark:bg-[#1A1224] border border-stone-200/90 dark:border-stone-800 rounded-2xl shadow-2xs max-w-md transition-colors">
             <HeartHandshake className="w-5 h-5 text-[#876834] dark:text-[#E2C799] shrink-0" />
             <div className="text-xs space-y-0.5">
               <span className="font-medium text-stone-900 dark:text-white block">Need-Based Financial Assistance</span>
-              <p className="text-stone-600 dark:text-stone-300 leading-snug">
+              <p className="text-stone-600 dark:text-stone-300 leading-relaxed">
                 If you are facing financial hardship or cannot afford these services, you can{' '}
                 <a href="#contact" className="text-[#3E2B4E] dark:text-[#E2C799] font-medium underline hover:text-[#251A30] dark:hover:text-[#F3ECE0]">
                   contact me directly

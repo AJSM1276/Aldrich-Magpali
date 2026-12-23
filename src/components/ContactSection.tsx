@@ -113,28 +113,28 @@ export const ContactSection: React.FC = () => {
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
       variants={staggerContainer(0.12, 0.05)}
-      className="py-20 bg-[#FAF8F5] dark:bg-[#0D0814] border-t border-stone-200/80 dark:border-stone-800/80 transition-colors duration-300"
+      className="py-20 sm:py-28 bg-[#FAF8F5] dark:bg-[#0D0814] border-t border-stone-200/80 dark:border-stone-800/80 transition-colors duration-300"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <motion.div variants={fadeInUp} className="text-center space-y-2 mb-10">
+        <motion.div variants={fadeInUp} className="text-center space-y-3 mb-12 max-w-xl mx-auto">
           <div className="inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#3E2B4E] dark:bg-[#E2C799]"></span>
             <span className="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-stone-400">
               Get in Touch
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl text-stone-900 dark:text-white font-normal tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] text-stone-900 dark:text-white font-normal tracking-tight leading-tight">
             Connect with Aldrich
           </h2>
-          <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-300 max-w-md mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
             Reach out for 1-on-1 college advising, QuestBridge inquiries, or general questions.
           </p>
         </motion.div>
 
         {/* Clean, Minimalist Contact Card */}
-        <motion.div variants={fadeInScale} className="bg-white dark:bg-[#150E20] border border-stone-200/80 dark:border-stone-800 rounded-2xl p-6 sm:p-8 shadow-2xs transition-colors duration-300">
+        <motion.div variants={fadeInScale} className="bg-white dark:bg-[#160E21] border border-stone-200/90 dark:border-stone-800 rounded-2xl p-7 sm:p-10 shadow-2xs transition-colors duration-300 max-w-3xl mx-auto">
           {!contactSent ? (
             <form onSubmit={handleSendMessage} className="space-y-4">
               

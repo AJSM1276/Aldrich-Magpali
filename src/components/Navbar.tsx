@@ -35,8 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { label: 'About', href: '#about', external: false },
-    { label: 'Story & Testimonials', href: '#story', external: false },
-    { label: 'Blog & Articles', href: blogUrl, external: true },
+    { label: 'Story & Outcomes', href: '#story', external: false },
+    { label: 'Writing & Blog', href: '#blog', external: false },
     { label: 'Services', href: '#services', external: false },
     { label: 'Contact', href: '#contact', external: false },
   ];

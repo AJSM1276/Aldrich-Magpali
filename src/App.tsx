@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { DestinationCards } from './components/DestinationCards';
 import { AboutSection } from './components/AboutSection';
 import { StoryAndImpactSection } from './components/StoryAndImpactSection';
 import { BlogSection } from './components/BlogSection';
@@ -43,7 +44,12 @@ function MainAppContent() {
           onExploreMission={handleExploreMission}
         />
 
-        {/* 2. Dedicated About Me & Academic Background Section */}
+        {/* 2. What are you looking for? Main Destination Cards */}
+        <DestinationCards
+          onOpenQuestBridgeGuide={handleOpenQuestBridgeGuide}
+        />
+
+        {/* 3. Dedicated About Me & Academic Background Section */}
         <AboutSection />
 
         {/* 3. Story & Mission Showcase (Journey to Williams '30, Mentorship) */}

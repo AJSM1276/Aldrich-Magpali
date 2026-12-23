@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "Admin Record",
+      "description": "Trusted administrator access record checked by Firestore security rules.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role identifier restricted to admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the admin record was created."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "BlogPost": {
+      "title": "Blog Post",
+      "description": "SEO-focused article authored and managed by the site owner.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Article headline."
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "URL-safe unique slug for shareable links and SEO."
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320,
+          "description": "Short summary shown on article cards."
+        },
+        "content": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 40000,
+          "description": "Markdown body content of the article."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Essay Tips",
+            "QuestBridge",
+            "Common App",
+            "Personal Reflections",
+            "First-Gen Guides"
+          ],
+          "description": "Primary topic category."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short keyword tags for discovery and SEO."
+        },
+        "seoTitle": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional custom HTML title tag for search engines."
+        },
+        "seoDescription": {
+          "type": "string",
+          "maxLength": 180,
+          "description": "Optional custom meta description for search engines."
+        },
+        "readTimeMinutes": {
+          "type": "integer",
+          "description": "Estimated reading time in minutes (1 to 60)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published"],
+          "description": "Publication visibility state."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the post author (immutable)."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the author."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was last updated."
+        },
+        "publishedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when published, or null for drafts."
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "excerpt",
+        "content",
+        "category",
+        "tags",
+        "seoTitle",
+        "seoDescription",
+        "readTimeMinutes",
+        "status",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt",
+        "publishedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "Chat Thread",
+      "description": "Private real-time support thread between a verified visitor and the site owner.",
+      "type": "object",
+      "properties": {
+        "visitorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the visitor (immutable)."
+        },
+        "visitorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the visitor."
+        },
+        "visitorEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160,
+          "description": "Verified email of the visitor (PII restricted to owner and admin)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "closed"],
+          "description": "Conversation state."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "Short preview of the most recent message."
+        },
+        "lastSenderRole": {
+          "type": "string",
+          "enum": ["visitor", "admin"],
+          "description": "Role of the most recent message sender."
+        },
+        "unreadByAdmin": {
+          "type": "boolean",
+          "description": "Whether the site owner has unread messages in this thread."
+        },
+        "unreadByVisitor": {
+          "type": "boolean",
+          "description": "Whether the visitor has unread replies in this thread."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the thread started (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest message or status update."
+        }
+      },
+      "required": [
+        "visitorUid",
+        "visitorName",
+        "visitorEmail",
+        "status",
+        "lastMessagePreview",
+        "lastSenderRole",
+        "unreadByAdmin",
+        "unreadByVisitor",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Single message inside a private live chat thread.",
+      "type": "object",
+      "properties": {
+        "threadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent thread document ID (immutable)."
+        },
+        "senderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the message author (immutable)."
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the sender."
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["visitor", "admin"],
+          "description": "Role of the message sender."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Plain-text message body."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was created (immutable)."
+        }
+      },
+      "required": [
+        "threadId",
+        "senderUid",
+        "senderName",
+        "senderRole",
+        "text",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified administrator role documents."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Publicly readable published articles and admin-only drafts."
+    },
+    "/chatThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Private live chat threads containing visitor email PII."
+    },
+    "/chatThreads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Subcollection of real-time messages belonging to a chat thread."
+    }
+  }
+}
