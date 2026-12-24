@@ -136,6 +136,15 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
+    function isValidSiteAvailability(data) {
+      return data.keys().hasAll(['status', 'label', 'spotsText', 'updatedAt'])
+        && data.keys().hasOnly(['status', 'label', 'spotsText', 'updatedAt'])
+        && data.status in ['open', 'limited', 'waitlist', 'closed']
+        && isValidString(data.label, 2, 80)
+        && isValidString(data.spotsText, 1, 60)
+        && data.updatedAt is timestamp;
+    }
+
     // -----------------------------------------------------------------------
     // /admins/{userId} — Trusted Admin Lookup (no public reads or lists)
     // -----------------------------------------------------------------------
@@ -291,6 +300,28 @@ service cloud.firestore {
         allow update: if false;
         allow delete: if isValidId(threadId) && isValidId(messageId) && isAdmin();
       }
+    }
+
+    // -----------------------------------------------------------------------
+    // /siteSettings/{docId} — Public Availability Status (Admin Write Only)
+    // -----------------------------------------------------------------------
+    match /siteSettings/{docId} {
+      allow get: if isValidId(docId) && docId == 'availability';
+      allow list: if false;
+      allow create: if isValidId(docId)
+        && docId == 'availability'
+        && isAdmin()
+        && isValidSiteAvailability(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(docId)
+        && docId == 'availability'
+        && isAdmin()
+        && isValidSiteAvailability(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'label', 'spotsText', 'updatedAt'
+        ]);
+      allow delete: if false;
     }
   }
 }

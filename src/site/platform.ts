@@ -97,6 +97,20 @@ interface ChatMessageDoc {
   createdAtMs: number | null;
 }
 
+type AvailabilityStatus = 'open' | 'limited' | 'waitlist' | 'closed';
+
+interface SiteAvailabilityDoc {
+  status: AvailabilityStatus;
+  label: string;
+  spotsText: string;
+}
+
+const DEFAULT_AVAILABILITY: SiteAvailabilityDoc = {
+  status: 'open',
+  label: 'Currently accepting students',
+  spotsText: '3 Spots at a time',
+};
+
 interface State {
   authReady: boolean;
   user: User | null;
@@ -107,7 +121,7 @@ interface State {
   activeCategory: string;
   activeReaderSlug: string | null;
   drawerOpen: boolean;
-  drawerTab: 'chat' | 'inbox' | 'blog' | 'alerts';
+  drawerTab: 'chat' | 'inbox' | 'blog' | 'status' | 'alerts';
   visitorThread: ChatThreadDoc | null;
   visitorMessages: ChatMessageDoc[];
   adminThreads: ChatThreadDoc[];
@@ -119,6 +133,7 @@ interface State {
   pendingDeleteThreadId: string | null;
   browserAlertsEnabled: boolean;
   notifyStatus: { ntfyConfigured: boolean; ntfyIssue?: string | null; discordConfigured: boolean } | null;
+  availability: SiteAvailabilityDoc;
 }
 
 const state: State = {
@@ -145,6 +160,7 @@ const state: State = {
     typeof window !== 'undefined' &&
     window.localStorage.getItem('am_browser_alerts') === '1',
   notifyStatus: null,
+  availability: { ...DEFAULT_AVAILABILITY },
 };
 
 let visitorThreadUnsub: Unsubscribe | null = null;
@@ -1209,6 +1225,9 @@ function renderDrawer() {
       <button type="button" class="drawer-tab${state.drawerTab === 'blog' ? ' is-active' : ''}" data-drawer-tab="blog">
         Blog Studio
       </button>
+      <button type="button" class="drawer-tab${state.drawerTab === 'status' ? ' is-active' : ''}" data-drawer-tab="status">
+        Status
+      </button>
       <button type="button" class="drawer-tab${state.drawerTab === 'alerts' ? ' is-active' : ''}" data-drawer-tab="alerts">
         Phone Alerts
       </button>
@@ -1232,6 +1251,8 @@ function renderDrawer() {
     renderInboxTab();
   } else if (state.isAdmin && state.drawerTab === 'blog') {
     renderBlogStudioTab();
+  } else if (state.isAdmin && state.drawerTab === 'status') {
+    renderStatusTab();
   } else if (state.isAdmin && state.drawerTab === 'alerts') {
     renderAlertsTab();
   } else {
@@ -1673,6 +1694,145 @@ function renderInboxTab() {
     const text = input.value;
     input.value = '';
     await sendAdminReply(active.id, text);
+  });
+}
+
+function isAvailabilityStatus(v: unknown): v is AvailabilityStatus {
+  return v === 'open' || v === 'limited' || v === 'waitlist' || v === 'closed';
+}
+
+function applyAvailabilityToDom() {
+  const { status, label, spotsText } = state.availability;
+  const heroEl = document.getElementById('hero-availability-status');
+  const tiersEl = document.getElementById('tiers-availability-status');
+  const ddEl = document.getElementById('hero-availability-dd');
+
+  const applyBadge = (el: HTMLElement | null, text: string) => {
+    if (!el) return;
+    el.classList.remove('is-open', 'is-limited', 'is-waitlist', 'is-closed');
+    el.classList.add(`is-${status}`);
+    const span = el.querySelector<HTMLElement>('.availability-status-text');
+    if (span) span.textContent = text;
+  };
+
+  applyBadge(heroEl, label);
+  applyBadge(tiersEl, `${label} · ${spotsText}`);
+  if (ddEl) ddEl.textContent = spotsText;
+}
+
+async function loadPublicAvailability() {
+  try {
+    const snap = await getDoc(doc(db, 'siteSettings', 'availability'));
+    if (snap.exists()) {
+      const data = snap.data() as Record<string, unknown>;
+      const status = isAvailabilityStatus(data.status)
+        ? data.status
+        : DEFAULT_AVAILABILITY.status;
+      const label =
+        typeof data.label === 'string' && data.label.trim().length >= 2
+          ? data.label.trim().slice(0, 80)
+          : DEFAULT_AVAILABILITY.label;
+      const spotsText =
+        typeof data.spotsText === 'string' && data.spotsText.trim().length >= 1
+          ? data.spotsText.trim().slice(0, 60)
+          : DEFAULT_AVAILABILITY.spotsText;
+      state.availability = { status, label, spotsText };
+    }
+  } catch {
+    // Keep clean default status if Firestore doc is not created yet.
+  }
+  applyAvailabilityToDom();
+}
+
+function renderStatusTab() {
+  const body = document.getElementById('drawer-body');
+  if (!body || !state.isAdmin) return;
+
+  const { status, label, spotsText } = state.availability;
+  const options: Array<{ value: AvailabilityStatus; title: string }> = [
+    { value: 'open', title: 'Accepting students (green dot)' },
+    { value: 'limited', title: 'Limited spots left (amber dot)' },
+    { value: 'waitlist', title: 'Waitlist only (slate blue dot)' },
+    { value: 'closed', title: 'Full for this cycle (muted dot)' },
+  ];
+
+  body.innerHTML = `
+    <div class="alerts-panel">
+      <form class="alerts-card" id="availability-form" style="display:grid;gap:14px;">
+        <div>
+          <h3>Student Availability Status</h3>
+          <p>Updates the status line shown in the Hero, the Availability strip, and the Editing Tiers header immediately for all visitors.</p>
+        </div>
+
+        <div class="status-radio-grid" role="radiogroup" aria-label="Availability state">
+          ${options
+            .map(
+              (opt) => `
+              <label class="status-radio-option">
+                <input type="radio" name="avail-status" value="${opt.value}" ${status === opt.value ? 'checked' : ''} />
+                <span>${escapeHtml(opt.title)}</span>
+              </label>
+            `
+            )
+            .join('')}
+        </div>
+
+        <div class="field">
+          <label for="avail-label">Status headline</label>
+          <input type="text" id="avail-label" maxlength="80" value="${escapeHtml(label)}" placeholder="Currently accepting students" required />
+        </div>
+
+        <div class="field">
+          <label for="avail-spots">Capacity / spot summary</label>
+          <input type="text" id="avail-spots" maxlength="60" value="${escapeHtml(spotsText)}" placeholder="3 Spots at a time" required />
+        </div>
+
+        <div class="alerts-row">
+          <button type="submit" class="btn btn--solid btn--small" id="save-availability-btn">Save status</button>
+          <p class="inline-feedback" id="availability-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  `;
+
+  const form = document.getElementById('availability-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const saveBtn = document.getElementById('save-availability-btn') as HTMLButtonElement | null;
+    const checked = form.querySelector<HTMLInputElement>('input[name="avail-status"]:checked');
+    const nextStatus = isAvailabilityStatus(checked?.value) ? checked.value : 'open';
+    const nextLabel = ((document.getElementById('avail-label') as HTMLInputElement | null)?.value || '').trim().slice(0, 80);
+    const nextSpots = ((document.getElementById('avail-spots') as HTMLInputElement | null)?.value || '').trim().slice(0, 60);
+
+    if (nextLabel.length < 2 || nextSpots.length < 1) {
+      showInlineToast('availability-feedback', 'Please enter both a status headline and spot summary.', true);
+      return;
+    }
+
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+    }
+
+    try {
+      await setDoc(doc(db, 'siteSettings', 'availability'), {
+        status: nextStatus,
+        label: nextLabel,
+        spotsText: nextSpots,
+        updatedAt: serverTimestamp(),
+      });
+      state.availability = { status: nextStatus, label: nextLabel, spotsText: nextSpots };
+      applyAvailabilityToDom();
+      showInlineToast('availability-feedback', 'Availability updated live!');
+    } catch (err) {
+      showInlineToast('availability-feedback', 'Could not save status. Try again.', true);
+      handleFirestoreError(err, OperationType.WRITE, 'siteSettings/availability');
+    } finally {
+      if (saveBtn) {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save status';
+      }
+    }
   });
 }
 
@@ -2248,6 +2408,8 @@ function init() {
   if (initialSlug) state.activeReaderSlug = initialSlug;
 
   wireStaticControls();
+  applyAvailabilityToDom();
+  void loadPublicAvailability();
   void loadPublicPosts();
 
   onAuthStateChanged(auth, (user) => {

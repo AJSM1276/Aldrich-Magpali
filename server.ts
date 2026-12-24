@@ -538,13 +538,20 @@ async function startServer() {
     }
 
     const raw = (req.body || {}) as {
+      inquiryType?: unknown;
       name?: unknown;
       email?: unknown;
       grade?: unknown;
       tier?: unknown;
+      applicationType?: unknown;
+      draftStage?: unknown;
+      deadline?: unknown;
+      parentEmail?: unknown;
       help?: unknown;
     };
 
+    const inquiryType =
+      raw.inquiryType === 'general' ? 'general' : 'tier';
     const name =
       typeof raw.name === 'string'
         ? raw.name.replace(/[\r\n]+/g, ' ').trim().slice(0, 100)
@@ -561,6 +568,23 @@ async function startServer() {
       typeof raw.tier === 'string'
         ? raw.tier.replace(/[\r\n]+/g, ' ').trim().slice(0, 80) || 'Not specified'
         : 'Not specified';
+    const applicationType =
+      typeof raw.applicationType === 'string'
+        ? raw.applicationType.replace(/[\r\n]+/g, ' ').trim().slice(0, 60)
+        : '';
+    const draftStage =
+      typeof raw.draftStage === 'string'
+        ? raw.draftStage.replace(/[\r\n]+/g, ' ').trim().slice(0, 80)
+        : '';
+    const deadlineRaw =
+      typeof raw.deadline === 'string'
+        ? raw.deadline.replace(/[\r\n]+/g, '').trim().slice(0, 20)
+        : '';
+    const deadline = /^\d{4}-\d{2}-\d{2}$/.test(deadlineRaw) ? deadlineRaw : '';
+    const parentEmail =
+      typeof raw.parentEmail === 'string'
+        ? raw.parentEmail.replace(/[\r\n]+/g, '').trim().slice(0, 160)
+        : '';
     const help = typeof raw.help === 'string' ? raw.help.trim().slice(0, 3000) : '';
 
     if (name.length < 2) {
@@ -571,12 +595,20 @@ async function startServer() {
       res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
       return;
     }
-    if (!grade) {
+    if (parentEmail && !EMAIL_RE.test(parentEmail)) {
+      res.status(400).json({ ok: false, error: 'Please enter a valid parent or guardian email address (or leave it blank).' });
+      return;
+    }
+    if (deadlineRaw && !deadline) {
+      res.status(400).json({ ok: false, error: 'Please choose a valid deadline date (or leave it blank).' });
+      return;
+    }
+    if (inquiryType === 'tier' && !grade) {
       res.status(400).json({ ok: false, error: 'Please select a grade level.' });
       return;
     }
     if (help.length < 10) {
-      res.status(400).json({ ok: false, error: 'Please write a brief note about your draft or question.' });
+      res.status(400).json({ ok: false, error: 'Please write a brief message so I know how to help.' });
       return;
     }
 
@@ -598,14 +630,24 @@ async function startServer() {
       );
     }
 
-    const subject = `Personal statement inquiry (${tier}) — ${name}`.slice(0, 200);
+    const isGeneral = inquiryType === 'general';
+    const subject = (
+      isGeneral
+        ? `General question — ${name}`
+        : `Personal statement inquiry (${tier}) — ${name}`
+    ).slice(0, 200);
     const textBody = [
+      `Inquiry type: ${isGeneral ? 'General question / note' : 'Editing tier inquiry'}`,
       `Name: ${name}`,
       `Email: ${email}`,
-      `Grade level: ${grade}`,
-      `Preferred tier: ${tier}`,
+      ...(parentEmail ? [`Parent/guardian email (to CC): ${parentEmail}`] : []),
+      ...(!isGeneral && grade ? [`Grade level: ${grade}`] : []),
+      ...(!isGeneral ? [`Preferred tier: ${tier}`] : []),
+      ...(!isGeneral && applicationType ? [`Application track: ${applicationType}`] : []),
+      ...(!isGeneral && draftStage ? [`Draft stage: ${draftStage}`] : []),
+      ...(!isGeneral && deadline ? [`Next deadline: ${deadline}`] : []),
       '',
-      'About their personal statement:',
+      isGeneral ? 'Message:' : 'About their personal statement:',
       help,
     ].join('\n');
 
@@ -661,10 +703,21 @@ async function startServer() {
       }
     }
 
+    const metaParts = [
+      email,
+      !isGeneral ? grade : '',
+      !isGeneral ? applicationType : '',
+      !isGeneral ? draftStage : '',
+      !isGeneral && deadline ? `Due ${deadline}` : '',
+      parentEmail ? `CC ${parentEmail}` : '',
+    ].filter(Boolean);
+
     const baseUrl = getBaseUrl(req);
     const alertResult = await dispatchPhoneAlerts({
-      title: `Inquiry (${tier}) from ${name}`,
-      body: `${email} · ${grade}\n${help.slice(0, 260)}`,
+      title: isGeneral
+        ? `Question from ${name}`
+        : `Inquiry (${tier}) from ${name}`,
+      body: `${metaParts.join(' · ')}\n${help.slice(0, 220)}`,
       clickUrl: `${baseUrl}/?admin=inbox`,
     });
 
