@@ -11,9 +11,9 @@ export interface SeoArticleInput {
   updatedAtMs: number | null;
 }
 
-const DEFAULT_TITLE = 'Aldrich Magpali — Personal Statement Editing';
+const DEFAULT_TITLE = 'Aldrich Magpali | QuestBridge & Common App Personal Statement Editing';
 const DEFAULT_DESCRIPTION =
-  'Honest personal statement editing from Aldrich Magpali, a first-year Williams College student and QuestBridge National College Match Scholar. Three clear tiers for Common App and QuestBridge essays — always in your own voice.';
+  'QuestBridge and Common App personal statement editing for first-generation and low-income students, by a Williams College QuestBridge Match Scholar. Affordable essay feedback, reduced-rate spots available.';
 
 function setMeta(selector: string, content: string) {
   const el = document.querySelector<HTMLMetaElement>(selector);
